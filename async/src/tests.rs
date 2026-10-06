@@ -213,14 +213,16 @@ fn event_subscribe_all() {
 #[test]
 fn find_in_tree() {
     block_on(async {
-        assert!(Connection::new()
-            .await
-            .unwrap()
-            .get_tree()
-            .await
-            .unwrap()
-            .find_as_ref(|n| n.focused)
-            .is_some());
+        assert!(
+            Connection::new()
+                .await
+                .unwrap()
+                .get_tree()
+                .await
+                .unwrap()
+                .find_as_ref(|n| n.focused)
+                .is_some()
+        );
     });
 }
 
@@ -250,28 +252,32 @@ fn find_in_tree_comp() {
 #[test]
 fn find_focused_as_ref() {
     block_on(async {
-        assert!(Connection::new()
-            .await
-            .unwrap()
-            .get_tree()
-            .await
-            .unwrap()
-            .find_focused_as_ref(|n| n.focused)
-            .is_some());
+        assert!(
+            Connection::new()
+                .await
+                .unwrap()
+                .get_tree()
+                .await
+                .unwrap()
+                .find_focused_as_ref(|n| n.focused)
+                .is_some()
+        );
     });
 }
 
 #[test]
 fn find_focused() {
     block_on(async {
-        assert!(Connection::new()
-            .await
-            .unwrap()
-            .get_tree()
-            .await
-            .unwrap()
-            .find_focused(|n| n.focused)
-            .is_some());
+        assert!(
+            Connection::new()
+                .await
+                .unwrap()
+                .get_tree()
+                .await
+                .unwrap()
+                .find_focused(|n| n.focused)
+                .is_some()
+        );
     });
 }
 

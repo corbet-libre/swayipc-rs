@@ -1,4 +1,6 @@
-use crate::{CommandType, Error::InvalidCommandType, Fallible, utils::serde::deserialize_from_slice};
+use crate::{
+    CommandType, Error::InvalidCommandType, Fallible, utils::serde::deserialize_from_slice,
+};
 use serde::de::DeserializeOwned as Deserialize;
 
 impl CommandType {

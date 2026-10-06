@@ -1,0 +1,20 @@
+schema = 1
+project = "swayipc-rs"
+
+# Ports the CI release-build matrix verbatim, plus the standard fmt/clippy
+# harness. No test gate exists in source: the examples bind a sway socket at
+# runtime, so `cargo test` is recorded as unsuitable, not omitted silently.
+
+[checks.verify]
+kind = "commands"
+commands = [["bash", ".ci/verify.sh"]]
+cache_tools = [["rustc", "-vV"], ["cargo", "--version"]]
+
+[render]
+tool_revision = "77a5ac18542750de020ebf753d22c3200530282b"
+
+[jobs.verify]
+scheduler = "crow"
+checks = ["verify"]
+workflow = "repository-jobs"
+command = ["bash", ".ci/run-cached.sh"]

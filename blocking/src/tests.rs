@@ -133,12 +133,14 @@ fn event_subscribe_all() {
 
 #[test]
 fn find_in_tree() {
-    assert!(Connection::new()
-        .unwrap()
-        .get_tree()
-        .unwrap()
-        .find_as_ref(|n| n.focused)
-        .is_some());
+    assert!(
+        Connection::new()
+            .unwrap()
+            .get_tree()
+            .unwrap()
+            .find_as_ref(|n| n.focused)
+            .is_some()
+    );
 }
 
 #[test]
@@ -160,22 +162,26 @@ fn find_in_tree_comp() {
 
 #[test]
 fn find_focused_as_ref() {
-    assert!(Connection::new()
-        .unwrap()
-        .get_tree()
-        .unwrap()
-        .find_focused_as_ref(|n| n.focused)
-        .is_some());
+    assert!(
+        Connection::new()
+            .unwrap()
+            .get_tree()
+            .unwrap()
+            .find_focused_as_ref(|n| n.focused)
+            .is_some()
+    );
 }
 
 #[test]
 fn find_focused() {
-    assert!(Connection::new()
-        .unwrap()
-        .get_tree()
-        .unwrap()
-        .find_focused(|n| n.focused)
-        .is_some());
+    assert!(
+        Connection::new()
+            .unwrap()
+            .get_tree()
+            .unwrap()
+            .find_focused(|n| n.focused)
+            .is_some()
+    );
 }
 
 #[test]
