@@ -117,7 +117,7 @@ fn get_seats() {
 fn event_subscribe_all() {
     Connection::new()
         .unwrap()
-        .subscribe(&[
+        .subscribe([
             EventType::Workspace,
             EventType::Mode,
             EventType::Window,
