@@ -44,7 +44,7 @@ TOOLCHAIN_WASM_TARGETS=
 # shellcheck source=toolchain-lock.sh
 source "$(dirname "${BASH_SOURCE[0]}")/toolchain-lock.sh"
 toolchain_ensure
-cargo_bin=$("$CARGO_HOME/bin/rustup" which --toolchain stable cargo)
+cargo_bin=$(_tc_rustup which --toolchain stable cargo)
 test -x "$cargo_bin"
 export PATH="$(dirname "$cargo_bin"):$PATH"
 export CCID_SOURCE_REVISION="$CI_COMMIT_SHA"

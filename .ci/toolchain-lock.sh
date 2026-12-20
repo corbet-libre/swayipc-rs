@@ -45,7 +45,9 @@ _TOOLCHAIN_MAX_ROUNDS="${_TOOLCHAIN_MAX_ROUNDS:-3}"
 TOOLCHAIN_WANT_NIGHTLY="${TOOLCHAIN_WANT_NIGHTLY:-1}"
 TOOLCHAIN_WASM_TARGETS="${TOOLCHAIN_WASM_TARGETS:-}"
 
-_tc_rustup() { "$CARGO_HOME/bin/rustup" "$@"; }
+# The rustup of the cache when an earlier install put one there, else the one on PATH (a fresh cache: proto installs
+# Rust with the rustup it finds on PATH and leaves none in CARGO_HOME/bin).
+_tc_rustup() { if [ -x "$CARGO_HOME/bin/rustup" ]; then "$CARGO_HOME/bin/rustup" "$@"; else rustup "$@"; fi; }
 
 # rustup refuses installs/updates when $HOME differs from the euid home.
 # Run each install/update with HOME set to the euid home for that command
@@ -153,21 +155,21 @@ toolchain_install() {
   fi
   stable_comps=$(_tc_rustup component list --toolchain stable --installed 2>/dev/null) || return 1
   if ! grep -q '^rustfmt' <<<"$stable_comps"; then
-    _tc_run_install "$CARGO_HOME/bin/rustup" component add rustfmt --toolchain stable || return 1
+    _tc_run_install _tc_rustup component add rustfmt --toolchain stable || return 1
   fi
   if ! grep -q '^clippy' <<<"$stable_comps"; then
-    _tc_run_install "$CARGO_HOME/bin/rustup" component add clippy --toolchain stable || return 1
+    _tc_run_install _tc_rustup component add clippy --toolchain stable || return 1
   fi
   if [[ $TOOLCHAIN_WANT_NIGHTLY == 1 ]]; then
     if ! _tc_rustup run nightly rustc --version >/dev/null 2>&1; then
-      _tc_run_install "$CARGO_HOME/bin/rustup" toolchain install nightly --component llvm-tools-preview || return 1
+      _tc_run_install _tc_rustup toolchain install nightly --component llvm-tools-preview || return 1
     else
       local comps
       comps=$(_tc_rustup component list --toolchain nightly --installed 2>/dev/null) || return 1
       if ! _tc_has_llvm_tools "$comps"; then
         # Alias accepted by rustup; installs the component list reports as
         # llvm-tools-<target> on current toolchains.
-        _tc_run_install "$CARGO_HOME/bin/rustup" component add llvm-tools-preview --toolchain nightly || return 1
+        _tc_run_install _tc_rustup component add llvm-tools-preview --toolchain nightly || return 1
       fi
     fi
   fi
@@ -177,7 +179,7 @@ toolchain_install() {
     tgt=${pair#*:}
     tgts=$(_tc_rustup target list --toolchain "$tc" --installed 2>/dev/null) || return 1
     if ! grep -q "^$tgt" <<<"$tgts"; then
-      _tc_run_install "$CARGO_HOME/bin/rustup" target add "$tgt" --toolchain "$tc" || return 1
+      _tc_run_install _tc_rustup target add "$tgt" --toolchain "$tc" || return 1
     fi
   done
   return 0
